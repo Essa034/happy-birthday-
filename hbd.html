@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday 🎉</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+  font-family: 'Amatic SC', cursive;
+}
+
+/* ---------- CONFETTI ---------- */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--color);
+  animation: fall var(--duration) linear infinite;
+  animation-delay: var(--delay);
+  opacity: 0.7;
+}
+
+@keyframes fall {
+  from { transform: translateY(-100px) rotate(0deg); }
+  to { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* ---------- TITLE ---------- */
+h1 {
+  position: absolute;
+  top: 20px;
+  width: 100%;
+  text-align: center;
+  color: #fff;
+  font-size: 3rem;
+  z-index: 2;
+}
+
+/* ---------- GIFT ---------- */
+.gift {
+  width: 160px;
+  height: 160px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 2;
+}
+
+.gift-box {
+  width: 160px;
+  height: 120px;
+  background: #e63946;
+  position: absolute;
+  bottom: 0;
+  border-radius: 12px;
+}
+
+.gift-box::before {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 120px;
+  background: #fff;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.gift-box::after {
+  content: '';
+  position: absolute;
+  width: 160px;
+  height: 30px;
+  background: #fff;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.gift-lid {
+  width: 180px;
+  height: 40px;
+  background: #c02736;
+  position: absolute;
+  top: 0;
+  left: -10px;
+  border-radius: 8px 8px 0 0;
+  transition: 0.8s;
+}
+
+.gift.opened .gift-lid {
+  transform: translateY(-80px) rotateX(-45deg);
+  animation: fadeOut 1.4s ease forwards;
+}
+
+.gift.opened .gift-box {
+  animation: fadeOut 1.8s ease forwards;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.open-text {
+  position: absolute;
+  bottom: -30px;
+  width: 100%;
+  text-align: center;
+  color: white;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.4; }
+}
+
+/* ---------- PHOTOS ---------- */
+.photo {
+  position: absolute;
+  width: 170px;
+  height: 190px;
+  background: white;
+  padding: 8px 8px 20px;
+  border-radius: 6px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+  animation: pop 1.8s ease forwards;
+  z-index: 1;
+}
+
+.photo img,
+.photo video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+@keyframes pop {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ---------- LETTER ---------- */
+.letter-roll {
+  position: absolute;
+  width: 70px;
+  height: 90px;
+  background: linear-gradient(#f5e6d3, #e8d5b7);
+  border-radius: 35px;
+  display: none;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.letter-roll::before {
+  content: '💌';
+  font-size: 2rem;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.letter-roll.visible { display: block; }
+
+/* ---------- LETTER OPEN ---------- */
+.letter-open {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+}
+
+.letter-paper {
+  background: #f5e6d3;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 480px;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 1.3rem;
+  background: #e63946;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 480px) {
+  .photo { width: 120px; height: 140px; }
+  h1 { font-size: 2rem; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Birthday Salmaa 💖</h1>
+
+<div class="gift" id="gift">
+  <div class="gift-lid"></div>
+  <div class="gift-box"></div>
+  <div class="open-text">Click to Open</div>
+</div>
+
+<div class="letter-roll" id="letterRoll"></div>
+
+<audio id="song" src="birthday-voice.mp3"></audio>
+
+<div class="letter-open" id="letterOpen">
+  <div class="letter-paper">
+    Dear Salma, 💖<br><br>
+    You really are the best person in my life.<br>
+    Whenever I feel blue or lonely it always comes to my mind that at least I've got one permanent in my life. I always wonder what I would've done if I haven't met you. I know I always have something going on in my life, all results of my bad decisions. Thank you for being patient with me. Thank you for existing. Because you are the Monica to my Rachel, Chandler to my Joey, Scoobydoo to my Shaggy, Woody to my Buzz. Looking forward to the day where we share an apartment, go for long trips.<br>
+    Happy Birthday my shuttumaniii🌹<br><br>
+    <button onclick="closeLetter()">Close</button>
+  </div>
+</div>
+
+<script>
+const gift = document.getElementById("gift");
+const letterRoll = document.getElementById("letterRoll");
+const letterOpen = document.getElementById("letterOpen");
+const song = document.getElementById("song");
+
+const mediaItems = [
+  { type: "video", src: "video1.mp4" },
+  { type: "video", src: "video2.mp4" },
+  { type: "image", src: "us.jpeg" },
+  { type: "image", src: "cheers.jpeg" },
+  { type: "image", src: "look.jpeg" }
+];
+let opened = false;
+
+/* CONFETTI */
+(function confetti(){
+  const colors = ["#ff6b6b","#ffe66d","#4ecdc4","#ff8ed4"];
+  for(let i=0;i<40;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"%";
+    c.style.setProperty("--color",colors[Math.random()*colors.length|0]);
+    c.style.setProperty("--duration",Math.random()*4+5+"s");
+    c.style.setProperty("--delay",Math.random()*5+"s");
+    document.body.appendChild(c);
+  }
+})();
+
+/* OPEN GIFT */
+gift.addEventListener("click",()=>{
+  if(opened) return;
+  opened=true;
+  gift.classList.add("opened");
+  song.play();
+
+  const rect = gift.getBoundingClientRect();
+  const cx = rect.left + rect.width/2-70;
+  const cy = rect.top + rect.height/2-30;
+
+  const radius =
+    window.innerWidth < 480 ? 130 :
+    window.innerWidth < 768 ? 180 : 260;
+
+  /* LETTER */
+  setTimeout(()=>{
+    letterRoll.style.left = "50%";
+    letterRoll.style.top = (cy - radius - -200) + 'px';
+    letterRoll.style.transform="translate(-50%,-50%)";
+    letterRoll.classList.add("visible");
+  },1200);
+
+  /* PHOTOS & VIDEOS */
+  mediaItems.forEach((item,i)=>{
+    setTimeout(()=>{
+      const p=document.createElement("div");
+      p.className="photo";
+      const angle=(i/mediaItems.length)*Math.PI*2;
+      p.style.left = cx + Math.cos(angle)*radius + "px";
+      p.style.top  = cy + Math.sin(angle)*radius + "px";
+      p.style.transform="translate(-50%,-50%)";
+      const node=document.createElement(item.type === "video" ? "video" : "img");
+      node.src=item.src;
+      if(item.type === "video"){
+        node.autoplay=true;
+        node.loop=true;
+        node.muted=true;
+        node.playsInline=true;
+      }
+      p.appendChild(node);
+      document.body.appendChild(p);
+    }, i*200);
+  });
+});
+
+/* LETTER OPEN */
+letterRoll.onclick=()=>letterOpen.style.display="flex";
+function closeLetter(){ letterOpen.style.display="none"; }
+</script>
+
+</body>
+</html>
